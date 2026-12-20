@@ -10,9 +10,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          source_file=$(mktemp)
+          trap 'rm -f "$source_file"' EXIT
+          curl -fsSL https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts \
+            -o "$source_file"
+          generated_at=$(date -u '+%Y-%m-%dT%H:%M:%S')
+          source_hash=$(sha256sum "$source_file" | awk '{print $1}')
           printf '# Credit: Steven Black (https://github.com/StevenBlack/hosts)\n' > domains.txt
-          curl -s https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts \
-            | awk '/^0\.0\.0\.0 /{print $2}' | grep -v '^0.0.0.0$' >> domains.txt
+          printf '# Generated: %s UTC; StevenBlack/hosts SHA256: %s\n' \
+            "$generated_at" "$source_hash" >> domains.txt
+          awk '/^0\.0\.0\.0 /{print $2}' "$source_file" \
+            | grep -v '^0.0.0.0$' >> domains.txt
       - run: |
           git config user.name github-actions
           git config user.email actions@github.com
