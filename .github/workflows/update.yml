@@ -10,8 +10,9 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: |
+          printf '# Credit: Steven Black (https://github.com/StevenBlack/hosts)\n' > domains.txt
           curl -s https://raw.githubusercontent.com/StevenBlack/hosts/master/hosts \
-            | awk '/^0\.0\.0\.0 /{print $2}' | grep -v '^0.0.0.0$' > domains.txt
+            | awk '/^0\.0\.0\.0 /{print $2}' | grep -v '^0.0.0.0$' >> domains.txt
       - run: |
           git config user.name github-actions
           git config user.email actions@github.com
