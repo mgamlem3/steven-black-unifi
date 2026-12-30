@@ -1,5 +1,5 @@
 # Credit: Steven Black (https://github.com/StevenBlack/hosts)
-# Generated: 2026-12-29T10:17:27 UTC; StevenBlack/hosts SHA256: 799184f7640fe04e00373c5a976641439fb7711342c2779ee4f49d860c9c1b9d
+# Generated: 2026-12-30T10:09:21 UTC; StevenBlack/hosts SHA256: 799184f7640fe04e00373c5a976641439fb7711342c2779ee4f49d860c9c1b9d
 ad-assets.futurecdn.net
 ck.getcookiestxt.com
 eu1.clevertap-prod.com
